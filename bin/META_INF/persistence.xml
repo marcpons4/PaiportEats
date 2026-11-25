@@ -1,0 +1,23 @@
+<persistence version="3.1">
+    <persistence-unit name="PU_PAIPORTEATS" transaction-type="RESOURCE_LOCAL">
+        <provider>
+            org.hibernate.jpa.HibernatePersistenceProvider
+        </provider>
+        <!--Entidades gestionadas por esta unidad de persistencia -->
+        <!--Aquí colocaremos las clases que convertiremos en tablas -->
+        <class>PaiportEats.</class>
+        <class>PaiportEats.</class>
+        <class>PaiportEats.</class>
+        <properties>
+            <!-- Datos de conexión con MySQL -->
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://192.168.3.173/PaiportEats"/>
+            <property name="jakarta.persistence.jdbc.user" value="marky"/>
+            <property name="jakarta.persistence.jdbc.password" value="Donkey14"/>
+            <!-- Configuración de Hibernate -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+        </properties>
+    </persistence-unit>
+</persistence>

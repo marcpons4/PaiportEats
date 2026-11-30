@@ -1,0 +1,85 @@
+package PaiportEats;
+
+import java.util.List;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+/**
+ * Cliente
+ */
+@Entity 
+@Table (name = "cliente")
+public class Cliente {
+
+    @Id 
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    private int id;
+
+    @Column (name = "nombre", nullable = false, length = 50)
+    private String nombre;
+
+    @Column (name = "email", nullable = false, unique = true, length = 70)
+    private String email;
+
+    @Column (name = "telefono", nullable = false)
+    private int telefono;
+
+    @Column (name = "direccion", nullable = false, length = 100)
+    private String direccion;
+
+    @OneToMany (mappedBy = "cliente")
+    private List<Pedido> pedidos;
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public int getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(int telefono) {
+        this.telefono = telefono;
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public Cliente() {
+    }
+
+    public Cliente(String nombre, String email, int telefono, String direccion) {
+        this.nombre = nombre;
+        this.email = email;
+        this.telefono = telefono;
+        this.direccion = direccion;
+    }
+    
+}

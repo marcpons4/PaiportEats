@@ -2,6 +2,9 @@
 //github.com/marcpons4/PaiportEats
 import java.util.*;
 
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+
 
 public class Main {
     
@@ -15,6 +18,7 @@ public class Main {
         System.out.println(" TU APLICACIÓN DE GESTIÓN DE COMIDA A DOMICILIO");
         System.out.println("************************************************");
         int opcion;
+        EntityManagerFactory emf = Persistence.createEntityManagerFactory("PAIPORTEATS_PU");
         do{
             try{
                 opcion = mainMenu();
@@ -44,6 +48,7 @@ public class Main {
                 opcion = -1;
             }
         } while(opcion != 0);
+        emf.close();
     }
 
     public static int mainMenu(){
@@ -99,14 +104,6 @@ public class Main {
             }
         }while(accion != 'g');
     }
-    public static void mostrarIngredientes(){
-        String sql = "SELECT nombre FROM ingredientes;";
-        
-    }
-
-
-
-
 
     /////
     //OPCIÓN 2: MENU CLIENTES

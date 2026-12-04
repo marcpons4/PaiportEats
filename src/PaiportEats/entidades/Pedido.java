@@ -3,6 +3,7 @@ package PaiportEats.entidades;
 import java.time.LocalDate;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -33,7 +34,7 @@ public class Pedido {
     @Column (name = "direcciondeentrega", nullable = false, length = 100)
     private String direcciondeEntrega;
 
-    @ManyToOne 
+    @ManyToOne (cascade = CascadeType.PERSIST)
     @JoinColumn (
         name = "cliente",
         nullable = false,
@@ -41,7 +42,7 @@ public class Pedido {
     )
     private Cliente cliente;
 
-    @OneToMany (mappedBy = "pedido")
+    @OneToMany (mappedBy = "pedido", cascade = CascadeType.PERSIST)
     private List<Linea_pedido> linea_pedidos;
 
     public LocalDate getFecha() {

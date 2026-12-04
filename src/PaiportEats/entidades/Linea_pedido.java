@@ -2,6 +2,7 @@ package PaiportEats.entidades;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -28,7 +29,7 @@ public class Linea_pedido {
     @Column (name = "precioUnitario", nullable = false, precision = 10, scale = 2)
     private BigDecimal precioUnitario;
 
-    @ManyToOne 
+    @ManyToOne (cascade = CascadeType.PERSIST)
     @JoinColumn (
         name = "pedido",
         nullable = false,

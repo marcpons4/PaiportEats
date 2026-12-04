@@ -1,4 +1,4 @@
-package PaiportEats;
+package PaiportEats.entidades;
 
 import java.util.List;
 
@@ -16,7 +16,7 @@ import jakarta.persistence.Table;
 @Entity 
 @Table (name = "cliente")
 public class Cliente {
-
+    
     @Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private int id;
@@ -71,6 +71,9 @@ public class Cliente {
     public int getId() {
         return id;
     }
+    public List<Pedido> getPedidos() {
+        return pedidos;
+    }
 
     public Cliente() {
     }
@@ -81,5 +84,6 @@ public class Cliente {
         this.telefono = telefono;
         this.direccion = direccion;
     }
+
     
 }

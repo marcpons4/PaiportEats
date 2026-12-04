@@ -1,4 +1,4 @@
-package PaiportEats;
+package PaiportEats.entidades;
 
 import java.math.BigDecimal;
 import java.util.HashSet;
@@ -19,7 +19,8 @@ import jakarta.persistence.Table;
 /**
  * Plato
  */
-@Entity 
+
+@Entity
 @Table (name = "plato")
 public class Plato {
 

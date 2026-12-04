@@ -1,4 +1,4 @@
-package PaiportEats;
+package PaiportEats.entidades;
 
 import java.time.LocalDate;
 import java.util.List;

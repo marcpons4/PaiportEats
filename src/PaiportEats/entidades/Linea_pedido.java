@@ -1,4 +1,4 @@
-package PaiportEats;
+package PaiportEats.entidades;
 
 import java.math.BigDecimal;
 

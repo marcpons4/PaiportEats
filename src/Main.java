@@ -10,7 +10,6 @@ public class Main {
     
     static Scanner sc = new Scanner(System.in);
     public static void main(String[] args) throws Exception {
-        
         System.out.println("************************************************");
         System.out.println("************ Welcome to PaiportEats ************");
         System.out.println("************************************************");
@@ -24,7 +23,7 @@ public class Main {
                 opcion = mainMenu();
                 switch(opcion){
                     case 1:
-                        menuPlatos();
+                        menuPlatos(emf);
                         break;
                     case 2:
                         menuClientes();
@@ -68,7 +67,7 @@ public class Main {
     /////
     //OPCIÓN 1: MENU PLATOS
     /////
-    public static void menuPlatos(){
+    public static void menuPlatos(EntityManagerFactory emf){
         char accion;
         do{
             System.out.println("\t************************");

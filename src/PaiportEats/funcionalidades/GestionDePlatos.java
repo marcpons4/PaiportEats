@@ -1,10 +1,12 @@
 package PaiportEats.funcionalidades;
 
 import java.util.List;
+import java.util.Scanner;
 
 import PaiportEats.entidades.Ingrediente;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.EntityTransaction;
 
 /**
  * GestionDePlatos
@@ -34,5 +36,33 @@ public class GestionDePlatos {
             em.close();
         }
         
+    }
+
+    public static void anadirIngrediente(EntityManagerFactory emf){
+        EntityManager em = emf.createEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        String jpql = "";
+        Scanner sc = new Scanner(System.in);
+        try {
+            tx.begin();
+            Ingrediente i = new Ingrediente("", false);
+            System.out.println("Introduce el nombre del nuevo ingrediente: "); String nombre = sc.nextLine();
+            i.setNombre(nombre);
+            System.out.println("Es vegetariano? (S/N)"); String esVegetariano = sc.nextLine();
+            if (esVegetariano.charAt(0) == 'S' || esVegetariano.charAt(0) == 's') {
+                i.setEsVegetariano(true);
+            }
+            em.persist(i);
+            tx.commit();
+        } catch (Exception e) {
+            // TODO: handle exception
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+        }finally{
+            em.close();
+            sc.close();
+        }
     }
 }

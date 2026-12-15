@@ -18,7 +18,7 @@ public class GestionDePlatos {
         //este procedimiento coge el id, nombre y esVegetariano de todos los ingredientes y los muestra en pantalla uno por uno.
         //imprime V si es vegetariano
         EntityManager em = emf.createEntityManager();
-        String jpql = "SELECT i FROM Ingrediente i;";
+        String jpql = "SELECT i FROM Ingrediente i";
 
         try {
             List<Ingrediente> ingredientes = em.createQuery(jpql, Ingrediente.class).getResultList();

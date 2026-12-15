@@ -8,7 +8,8 @@ import jakarta.persistence.Persistence;
 
 
 public class Main {
-    
+    //SIEMPRE PASAR EL SCANNER A LOS MÉTODOS PORQUE O SI NO ME DA ERROR SI CREO NUEVOS Y LOS CIERRO
+    //NO CERRAR SCANNER, SOLOR CUANDO ACABE EL PROGRAMA
     static Scanner sc = new Scanner(System.in);
     public static void main(String[] args) throws Exception {
         System.out.println("************************************************");
@@ -49,6 +50,7 @@ public class Main {
             }
         } while(opcion != 0);
         emf.close();
+        sc.close();
     }
 
     public static int mainMenu(){
@@ -88,7 +90,7 @@ public class Main {
                     GestionDePlatos.mostrarIngredientes(emf);
                     break;
                 case 'b':
-                    GestionDePlatos.anadirIngrediente(emf);
+                    GestionDePlatos.anadirIngrediente(emf, sc);
                     break;
                 case 'c':
                     GestionDePlatos.mostrarPlatos(emf);

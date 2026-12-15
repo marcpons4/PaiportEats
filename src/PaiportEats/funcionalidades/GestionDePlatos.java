@@ -22,12 +22,17 @@ public class GestionDePlatos {
 
         try {
             List<Ingrediente> ingredientes = em.createQuery(jpql, Ingrediente.class).getResultList();
-            for (Ingrediente i : ingredientes){
-                System.out.println("ID: "+i.getId());
-                System.out.println("NOMBRE: "+i.getNombre());
-                boolean vegetariano = i.isEsVegetariano();
-                if (vegetariano) {
-                    System.out.print("V");
+            if (ingredientes.isEmpty()) {
+                System.out.println("NO HAY INGREDIENTES");
+            }else{
+                for (Ingrediente i : ingredientes){
+                    System.out.println("ID: "+i.getId());
+                    System.out.print("NOMBRE: "+i.getNombre());
+                    boolean vegetariano = i.isEsVegetariano();
+                    if (vegetariano) {
+                        System.out.println(" V");
+                    }
+                    System.out.println();
                 }
             }
         } catch (Exception e) {
@@ -39,10 +44,9 @@ public class GestionDePlatos {
         
     }
 
-    public static void anadirIngrediente(EntityManagerFactory emf){
+    public static void anadirIngrediente(EntityManagerFactory emf, Scanner sc){
         EntityManager em = emf.createEntityManager();
         EntityTransaction tx = em.getTransaction();
-        Scanner sc = new Scanner(System.in);
         try {
             tx.begin();
             Ingrediente i = new Ingrediente("", false);
@@ -62,21 +66,24 @@ public class GestionDePlatos {
             e.printStackTrace();
         }finally{
             em.close();
-            sc.close();
         }
     }
 
     public static void mostrarPlatos(EntityManagerFactory emf){
         EntityManager em = emf.createEntityManager();
-        String jpql = "SELECT p FROM Plato p ;";
+        String jpql = "SELECT p FROM Plato p";
         try {
             List<Plato> platos = em.createQuery(jpql, Plato.class).getResultList();
-            for (Plato p : platos){
-                System.out.println("ID: "+p.getId());
-                System.out.println("NOMBRE: "+p.getNombre());
-                System.out.println("PRECIO: "+p.getPrecio());
-                if (!p.isDisponible()) {
-                    System.out.println("NO DISPONIBLE");
+            if (platos.isEmpty()) {
+                System.out.println("NO HAY PLATOS");
+            }else{
+                for (Plato p : platos){
+                    System.out.println("ID: "+p.getId());
+                    System.out.println("NOMBRE: "+p.getNombre());
+                    System.out.println("PRECIO: "+p.getPrecio());
+                    if (!p.isDisponible()) {
+                        System.out.println("NO DISPONIBLE");
+                    }
                 }
             }
         } catch (Exception e) {

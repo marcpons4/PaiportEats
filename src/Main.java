@@ -96,6 +96,7 @@ public class Main {
                     GestionDePlatos.mostrarPlatos(emf);
                     break;
                 case 'd':
+                    GestionDePlatos.anadirPlato(emf, sc);
                     break;
                 case 'e':
                     break;

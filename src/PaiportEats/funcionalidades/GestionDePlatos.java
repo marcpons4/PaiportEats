@@ -1,7 +1,11 @@
 package PaiportEats.funcionalidades;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Scanner;
+import java.util.Set;
 
 import PaiportEats.entidades.Ingrediente;
 import PaiportEats.entidades.Plato;
@@ -89,6 +93,99 @@ public class GestionDePlatos {
         } catch (Exception e) {
             // TODO: handle exception
             e.printStackTrace();
+        }finally{
+            em.close();
+        }
+    }
+    public static void anadirPlato(EntityManagerFactory emf, Scanner sc){
+        //antes que nada, sé que este procedimiento puede parecer una locura, pero lo voy a explicar
+
+        //crear variables necesarias
+        EntityManager em = emf.createEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            //Plato vacío
+            Plato p = new Plato(null, null, null, false);
+            //le pido los valores al usuario (siempre nextLine() para evitar errores)
+            System.out.println("Introduce el nombre del plato: "); String nombre = sc.nextLine();
+            p.setNombre(nombre);
+            System.out.println("Introduce el precio: "); BigDecimal precio = sc.nextBigDecimal();
+            p.setPrecio(precio);
+            System.out.println("Introduce la descripción: "); String descripcion = sc.nextLine();
+            //si la descripción no está vacía, la añado, si no, se quedda en null
+            if (!descripcion.isEmpty()) {
+                p.setDescripcion(descripcion);
+            }
+            System.out.println("Está disponible para la venta? (S/N)"); String disponible = sc.nextLine();
+            //si no escribe ni s ni S, disponible se queda en false
+            if (disponible.charAt(0) == 's' || disponible.charAt(0) == 'S') {
+                p.setDisponible(true);
+            }
+            //llamo a mi metodo para mostrar los ingredientes
+            mostrarIngredientes(emf);
+            System.out.println("INGREDIENTES:");
+            System.out.println("Introduce el id de cada ingrediente separados por una coma.");
+            System.out.println("Ejemplo de formato: 1, 3, 7, 12");
+            String ingredientes = sc.nextLine().trim();
+            //creo un array que separa los valores por cada coma que haya
+            String[] ingredientesArray = ingredientes.split(",");
+            //nuevo array para convertir de String a Integer
+            ArrayList<Integer> ids = new ArrayList<>();
+            for (int i = 0; i<ingredientesArray.length; i++){
+                //quito los espacios que hayan entre valores
+                ingredientesArray[i] = ingredientesArray[i].trim();
+                try {
+                    //parseo cada valor a Integer
+                    int numero = Integer.parseInt(ingredientesArray[i]);
+                    ids.add(numero);
+                } catch (Exception e) {
+                    // TODO: handle exception
+                    System.out.println("Error de formato. ID mal introducido");
+                }
+            }
+            //nuevo set que me da todos los ingredientes. llamo a la función que he creado para mayor comodidad.
+            //me di cuenta de que no tenía ningún método getIngredienteById. esto es algo que SpringBoot automatizaría
+            Set<Ingrediente> hashIngredientes = getIngredientes(emf);
+            Set<Ingrediente> setIngredientesDefinitivo = new HashSet<>();
+            for (Ingrediente i : hashIngredientes){
+                int idIngredientes = i.getId();
+                for (Integer id : ids){
+                    //por cada Ingrediente, si el id es el mismo que cada Integer, se añade el objeto Ingrediente a la lista definitiva.
+                    if (idIngredientes == id) {
+                        setIngredientesDefinitivo.add(i);
+                    }
+                }
+            }
+            //se establece la lista en la entidad plato
+            p.setIngredientes(setIngredientesDefinitivo);
+            em.persist(p);
+            tx.commit();
+        } catch (Exception e) {
+            // TODO: handle exception
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+        }finally{
+            em.close();
+        }
+    }
+
+    public static Set<Ingrediente> getIngredientes(EntityManagerFactory emf){
+        EntityManager em = emf.createEntityManager();
+        String jpql = "SELECT i FROM Ingrediente i";
+        try {
+            List<Ingrediente> ingredientes = em.createQuery(jpql, Ingrediente.class).getResultList();
+            Set<Ingrediente> hashIngredientes = new HashSet<>();
+            for (Ingrediente i : ingredientes){
+                hashIngredientes.add(i);
+            }
+            return hashIngredientes;
+        } catch (Exception e) {
+            // TODO: handle exception
+            e.printStackTrace();
+            return null;
         }finally{
             em.close();
         }

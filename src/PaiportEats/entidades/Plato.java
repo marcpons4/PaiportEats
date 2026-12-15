@@ -53,6 +53,14 @@ public class Plato {
     )
     private Set<Ingrediente> ingredientes = new HashSet<>();
 
+    public Set<Ingrediente> getIngredientes() {
+        return ingredientes;
+    }
+
+    public void setIngredientes(Set<Ingrediente> ingredientes) {
+        this.ingredientes = ingredientes;
+    }
+
     public String getNombre() {
         return nombre;
     }

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Scanner;
 
 import PaiportEats.entidades.Ingrediente;
+import PaiportEats.entidades.Plato;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.EntityTransaction;
@@ -41,7 +42,6 @@ public class GestionDePlatos {
     public static void anadirIngrediente(EntityManagerFactory emf){
         EntityManager em = emf.createEntityManager();
         EntityTransaction tx = em.getTransaction();
-        String jpql = "";
         Scanner sc = new Scanner(System.in);
         try {
             tx.begin();
@@ -63,6 +63,27 @@ public class GestionDePlatos {
         }finally{
             em.close();
             sc.close();
+        }
+    }
+
+    public static void mostrarPlatos(EntityManagerFactory emf){
+        EntityManager em = emf.createEntityManager();
+        String jpql = "SELECT p FROM Plato p ;";
+        try {
+            List<Plato> platos = em.createQuery(jpql, Plato.class).getResultList();
+            for (Plato p : platos){
+                System.out.println("ID: "+p.getId());
+                System.out.println("NOMBRE: "+p.getNombre());
+                System.out.println("PRECIO: "+p.getPrecio());
+                if (!p.isDisponible()) {
+                    System.out.println("NO DISPONIBLE");
+                }
+            }
+        } catch (Exception e) {
+            // TODO: handle exception
+            e.printStackTrace();
+        }finally{
+            em.close();
         }
     }
 }

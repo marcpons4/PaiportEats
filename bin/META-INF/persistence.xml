@@ -5,11 +5,11 @@
         </provider>
         <!--Entidades gestionadas por esta unidad de persistencia -->
         <!--Aquí colocaremos las clases que convertiremos en tablas -->
-        <class>PaiportEats.Cliente</class>
-        <class>PaiportEats.Plato</class>
-        <class>PaiportEats.Ingrediente</class>
-        <class>PaiportEats.Linea_pedido</class>
-        <class>PaiportEats.Pedido</class>
+        <class>PaiportEats.entidades.Cliente</class>
+        <class>PaiportEats.entidades.Plato</class>
+        <class>PaiportEats.entidades.Ingrediente</class>
+        <class>PaiportEats.entidades.Linea_pedido</class>
+        <class>PaiportEats.entidades.Pedido</class>
         <properties>
             <!-- Datos de conexión con MySQL -->
             <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>

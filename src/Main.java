@@ -88,8 +88,10 @@ public class Main {
                     GestionDePlatos.mostrarIngredientes(emf);
                     break;
                 case 'b':
+                    GestionDePlatos.anadirIngrediente(emf);
                     break;
                 case 'c':
+                    GestionDePlatos.mostrarPlatos(emf);
                     break;
                 case 'd':
                     break;

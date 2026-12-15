@@ -2,6 +2,7 @@
 //github.com/marcpons4/PaiportEats
 import java.util.*;
 
+import PaiportEats.funcionalidades.GestionDePlatos;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
@@ -26,13 +27,13 @@ public class Main {
                         menuPlatos(emf);
                         break;
                     case 2:
-                        menuClientes();
+                        menuClientes(emf);
                         break;
                     case 3:
-                        menuPedidos();
+                        menuPedidos(emf);
                         break;
                     case 4:
-                        menuEstadisticas();
+                        menuEstadisticas(emf);
                         break;
                     case 0:
                         System.out.println("¡HASTA PRONTO!");
@@ -84,6 +85,7 @@ public class Main {
             accion = entry.equals("") ? 'z' : entry.charAt(0);
             switch(accion){
                 case 'a':
+                    GestionDePlatos.mostrarIngredientes(emf);
                     break;
                 case 'b':
                     break;
@@ -107,7 +109,7 @@ public class Main {
     /////
     //OPCIÓN 2: MENU CLIENTES
     /////
-    public static void menuClientes(){
+    public static void menuClientes(EntityManagerFactory emf){
         char accion;
         do{
             System.out.println("\t**************************");
@@ -139,7 +141,7 @@ public class Main {
     /////
     //OPCIÓN 3: MENU PEDIDOS
     /////
-    public static void menuPedidos(){
+    public static void menuPedidos(EntityManagerFactory emf){
         char accion;
         do{
             System.out.println("\t*************************");
@@ -176,7 +178,7 @@ public class Main {
     /////
     //OPCIÓN 4: MENU ESTADISTICAS
     /////
-    public static void menuEstadisticas(){
+    public static void menuEstadisticas(EntityManagerFactory emf){
         char accion;
         do{
             System.out.println("\t******************************");

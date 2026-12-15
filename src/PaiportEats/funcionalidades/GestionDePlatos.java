@@ -5,7 +5,6 @@ import java.util.List;
 import PaiportEats.entidades.Ingrediente;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.EntityTransaction;
 
 /**
  * GestionDePlatos
@@ -13,27 +12,27 @@ import jakarta.persistence.EntityTransaction;
 public class GestionDePlatos {
 
     public static void mostrarIngredientes(EntityManagerFactory emf){
+        //este procedimiento coge el id, nombre y esVegetariano de todos los ingredientes y los muestra en pantalla uno por uno.
+        //imprime V si es vegetariano
         EntityManager em = emf.createEntityManager();
-        EntityTransaction tx = em.getTransaction();
-        String jpql = "SELECT i.nombre FROM Ingrediente i;";
+        String jpql = "SELECT i FROM Ingrediente i;";
 
         try {
-            tx.begin();
             List<Ingrediente> ingredientes = em.createQuery(jpql, Ingrediente.class).getResultList();
             for (Ingrediente i : ingredientes){
-                System.out.println(i);
+                System.out.println("ID: "+i.getId());
+                System.out.println("NOMBRE: "+i.getNombre());
+                boolean vegetariano = i.isEsVegetariano();
+                if (vegetariano) {
+                    System.out.print("V");
+                }
             }
-            tx.commit();
         } catch (Exception e) {
             // TODO: handle exception
-            if (tx.isActive()) {
-                tx.rollback();
-            }
             e.printStackTrace();
         } finally{
             em.close();
         }
-
         
     }
 }

@@ -62,12 +62,14 @@ public class GestionDePlatos {
             }
             em.persist(i);
             tx.commit();
+            System.out.println("Operación realizada correctamente");
         } catch (Exception e) {
             // TODO: handle exception
             if (tx.isActive()) {
                 tx.rollback();
             }
             e.printStackTrace();
+            System.out.println("Error inesperado");
         }finally{
             em.close();
         }
@@ -99,6 +101,7 @@ public class GestionDePlatos {
     }
     public static void anadirPlato(EntityManagerFactory emf, Scanner sc){
         //antes que nada, sé que este procedimiento puede parecer una locura, pero lo voy a explicar
+        //he asumido que a los Platos hay que añadirle los ingredientes como objetos, no solo la lista de ids
 
         //crear variables necesarias
         EntityManager em = emf.createEntityManager();
@@ -145,7 +148,7 @@ public class GestionDePlatos {
                 }
             }
             //nuevo set que me da todos los ingredientes. llamo a la función que he creado para mayor comodidad.
-            //me di cuenta de que no tenía ningún método getIngredienteById. esto es algo que SpringBoot automatizaría
+            //me di cuenta de que no tenía ningún método getIngredienteById, así que tuve que crearlo. esto es algo que SpringBoot automatizaría
             Set<Ingrediente> hashIngredientes = getIngredientes(emf);
             Set<Ingrediente> setIngredientesDefinitivo = new HashSet<>();
             for (Ingrediente i : hashIngredientes){
@@ -161,23 +164,32 @@ public class GestionDePlatos {
             p.setIngredientes(setIngredientesDefinitivo);
             em.persist(p);
             tx.commit();
+            System.out.println("Operación realizada correctamente");
         } catch (Exception e) {
             // TODO: handle exception
             if (tx.isActive()) {
                 tx.rollback();
             }
             e.printStackTrace();
+            System.out.println("Error inesperado");
         }finally{
             em.close();
         }
+
+        //en resumen: el usuario introduce los ids -> valido -> cojo todos los ingredientes de la base de datos 
+        //-> los comparo para solo quedarme con los Ingredientes que tengan los ids que ha introducido el usuario
+        //-> establezco la lista de Ingredientes que tiene el plato
     }
 
+    //función getIngredientes que devuelve el set con todos los ingredientes
     public static Set<Ingrediente> getIngredientes(EntityManagerFactory emf){
         EntityManager em = emf.createEntityManager();
+        //SELECT de todos los ingredientes
         String jpql = "SELECT i FROM Ingrediente i";
         try {
             List<Ingrediente> ingredientes = em.createQuery(jpql, Ingrediente.class).getResultList();
             Set<Ingrediente> hashIngredientes = new HashSet<>();
+            //por cada ingrediente, se añade en el set
             for (Ingrediente i : ingredientes){
                 hashIngredientes.add(i);
             }

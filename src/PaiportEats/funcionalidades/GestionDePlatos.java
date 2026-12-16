@@ -21,10 +21,11 @@ public class GestionDePlatos {
     public static void mostrarIngredientes(EntityManagerFactory emf){
         //este procedimiento coge el id, nombre y esVegetariano de todos los ingredientes y los muestra en pantalla uno por uno.
         //imprime V si es vegetariano
-        EntityManager em = emf.createEntityManager();
         String jpql = "SELECT i FROM Ingrediente i";
 
-        try {
+        try (
+            EntityManager em = emf.createEntityManager();
+        ){
             List<Ingrediente> ingredientes = em.createQuery(jpql, Ingrediente.class).getResultList();
             if (ingredientes.isEmpty()) {
                 System.out.println("NO HAY INGREDIENTES");
@@ -42,8 +43,6 @@ public class GestionDePlatos {
         } catch (Exception e) {
             // TODO: handle exception
             e.printStackTrace();
-        } finally{
-            em.close();
         }
         
     }
@@ -183,10 +182,12 @@ public class GestionDePlatos {
 
     //función getIngredientes que devuelve el set con todos los ingredientes
     public static Set<Ingrediente> getIngredientes(EntityManagerFactory emf){
-        EntityManager em = emf.createEntityManager();
+        
         //SELECT de todos los ingredientes
         String jpql = "SELECT i FROM Ingrediente i";
-        try {
+        try (
+            EntityManager em = emf.createEntityManager();
+        ){
             List<Ingrediente> ingredientes = em.createQuery(jpql, Ingrediente.class).getResultList();
             Set<Ingrediente> hashIngredientes = new HashSet<>();
             //por cada ingrediente, se añade en el set
@@ -198,6 +199,23 @@ public class GestionDePlatos {
             // TODO: handle exception
             e.printStackTrace();
             return null;
+        }
+    }
+
+    public static void modificarPrecio(EntityManagerFactory emf, Scanner sc){
+        EntityManager em = emf.createEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        String jpql = "";
+        try {
+            tx.begin();
+            List<Plato> p = em.createQuery(jpql, Plato.class).getResultList();
+            tx.commit();
+        } catch (Exception e) {
+            // TODO: handle exception
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            e.printStackTrace();
         }finally{
             em.close();
         }

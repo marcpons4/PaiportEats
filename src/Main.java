@@ -19,9 +19,11 @@ public class Main {
         System.out.println(" TU APLICACIÓN DE GESTIÓN DE COMIDA A DOMICILIO");
         System.out.println("************************************************");
         int opcion;
-        EntityManagerFactory emf = Persistence.createEntityManagerFactory("PAIPORTEATS_PU");
+        
         do{
-            try{
+            try(
+                EntityManagerFactory emf = Persistence.createEntityManagerFactory("PAIPORTEATS_PU");
+            ){
                 opcion = mainMenu();
                 switch(opcion){
                     case 1:
@@ -48,8 +50,7 @@ public class Main {
                 sc.nextLine();
                 opcion = -1;
             }
-        } while(opcion != 0);
-        emf.close();
+        } while(opcion != 0);;
         sc.close();
     }
 

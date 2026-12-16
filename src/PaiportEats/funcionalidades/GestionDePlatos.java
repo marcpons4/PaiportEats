@@ -205,10 +205,12 @@ public class GestionDePlatos {
     public static void modificarPrecio(EntityManagerFactory emf, Scanner sc){
         EntityManager em = emf.createEntityManager();
         EntityTransaction tx = em.getTransaction();
-        String jpql = "";
         try {
             tx.begin();
-            List<Plato> p = em.createQuery(jpql, Plato.class).getResultList();
+            System.out.println("Introduce el id del plato a modificar su precio: "); int id = sc.nextInt();
+            Plato p = em.find(Plato.class, id);
+            System.out.println("Introduce el precio nuevo: "); BigDecimal precioNuevo = sc.nextBigDecimal();
+            p.setPrecio(precioNuevo);
             tx.commit();
         } catch (Exception e) {
             // TODO: handle exception
@@ -216,6 +218,7 @@ public class GestionDePlatos {
                 tx.rollback();
             }
             e.printStackTrace();
+            System.out.println("Error inesperado");
         }finally{
             em.close();
         }

@@ -100,6 +100,7 @@ public class Main {
                     GestionDePlatos.anadirPlato(emf, sc);
                     break;
                 case 'e':
+                    GestionDePlatos.modificarPrecio(emf, sc);
                     break;
                 case 'f':
                     break;

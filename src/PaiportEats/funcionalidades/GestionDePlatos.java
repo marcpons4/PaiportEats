@@ -120,6 +120,7 @@ public class GestionDePlatos {
             System.out.println("Introduce el nombre del plato: "); String nombre = sc.nextLine();
             p.setNombre(nombre);
             System.out.println("Introduce el precio: "); BigDecimal precio = sc.nextBigDecimal();
+            sc.nextLine();
             p.setPrecio(precio);
             System.out.println("Introduce la descripción: "); String descripcion = sc.nextLine();
             //si la descripción no está vacía, la añado, si no, se quedda en null
@@ -237,6 +238,7 @@ public class GestionDePlatos {
             tx.begin();
             //pido el id
             System.out.println("Introduce el id del plato a modificar su precio: "); int id = sc.nextInt();
+            sc.nextLine();
             //busco el plato con el id
             Plato p = em.find(Plato.class, id);
             //find devuelve null si el id no existe
@@ -244,10 +246,49 @@ public class GestionDePlatos {
                 System.out.println("El id introducido no existe");
             }else{
                 System.out.println("Introduce el precio nuevo: "); BigDecimal precioNuevo = sc.nextBigDecimal();
+                sc.nextLine();
                 p.setPrecio(precioNuevo);
             }
             tx.commit();
+            System.out.println("Operación realizada correctamente");
             Thread.sleep(1500);
+        } catch (Exception e) {
+            // TODO: handle exception
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+            System.out.println("Error inesperado");
+        }finally{
+            em.close();
+        }
+    }
+
+    public static void cambiarDisponibilidadPlato(EntityManagerFactory emf, Scanner sc){
+        EntityManager em = emf.createEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            System.out.println("Introduce el id del plato: "); int id = sc.nextInt();
+            sc.nextLine();
+            Plato p = em.find(Plato.class, id);
+            if (p == null) {
+                System.out.println("El id introducido no existe");
+            }else{
+                if (p.isDisponible()) {
+                    System.out.println("¿Quieres desactivar el plato? (S/N)"); String decision = sc.nextLine();
+                    if (decision.charAt(0) == 'S' || decision.charAt(0) == 's') {
+                        p.setDisponible(false);
+                    }
+                }else{
+                    System.out.println("¿Quieres activar el plato? (S/N)"); String decision = sc.nextLine();
+                    if (decision.charAt(0) == 'S' || decision.charAt(0) == 's') {
+                        p.setDisponible(true);
+                    }
+                }
+                System.out.println("Operación realizada correctamente");
+            }
+            tx.commit();
         } catch (Exception e) {
             // TODO: handle exception
             if (tx.isActive()) {

@@ -103,6 +103,7 @@ public class Main {
                     GestionDePlatos.modificarPrecio(emf, sc);
                     break;
                 case 'f':
+                    GestionDePlatos.cambiarDisponibilidadPlato(emf, sc);
                     break;
                 case 'g':
                     break;

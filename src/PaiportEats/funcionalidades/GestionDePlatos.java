@@ -40,6 +40,8 @@ public class GestionDePlatos {
                     System.out.println();
                 }
             }
+            //uso esto para que el programa espere un poco de tiempo antes de seguir y así se puedan ver los resultados
+            Thread.sleep(1500);
         } catch (Exception e) {
             // TODO: handle exception
             e.printStackTrace();
@@ -62,6 +64,8 @@ public class GestionDePlatos {
             em.persist(i);
             tx.commit();
             System.out.println("Operación realizada correctamente");
+            //uso esto para que el programa espere un poco de tiempo antes de seguir y así se puedan ver los resultados
+            Thread.sleep(1500);
         } catch (Exception e) {
             // TODO: handle exception
             if (tx.isActive()) {
@@ -91,6 +95,8 @@ public class GestionDePlatos {
                     }
                 }
             }
+            //uso esto para que el programa espere un poco de tiempo antes de seguir y así se puedan ver los resultados
+            Thread.sleep(1500);
         } catch (Exception e) {
             // TODO: handle exception
             e.printStackTrace();
@@ -99,8 +105,9 @@ public class GestionDePlatos {
         }
     }
     public static void anadirPlato(EntityManagerFactory emf, Scanner sc){
-        //antes que nada, sé que este procedimiento puede parecer una locura, pero lo voy a explicar
         //he asumido que a los Platos hay que añadirle los ingredientes como objetos, no solo la lista de ids
+        //también he considerado que se pueden repetir ingredientes, por ejemplo:
+        //un plato puede tener doble de queso
 
         //crear variables necesarias
         EntityManager em = emf.createEntityManager();
@@ -146,6 +153,23 @@ public class GestionDePlatos {
                     System.out.println("Error de formato. ID mal introducido");
                 }
             }
+            //versión moderna
+            //por qué decidí cambiar de la versión antigua a esta?:
+            //porque me di cuenta de que existía la función em.find con la que puedo buscar los ingredientes pasándole la clave primaria
+            //en este caso el id. 
+            //esta versión moderna es más óptima ya que no tengo que coger todos los ingredientes y compararlos uno por uno para quedarme con los iguales
+
+            Set<Ingrediente> setIngredientesDefinitivo = new HashSet<>();
+            for (int i = 0; i<ids.size(); i++){
+                //uso el find que devuelve el ingrediente que tenga la misma clave primaria
+                Ingrediente ingrediente = em.find(Ingrediente.class, ids.get(i));
+                if (ingrediente != null) {
+                    setIngredientesDefinitivo.add(ingrediente);
+                }
+            }
+            p.setIngredientes(setIngredientesDefinitivo);
+            
+            /*ESTA ES LA VERSIÓN ANTIGUA
             //nuevo set que me da todos los ingredientes. llamo a la función que he creado para mayor comodidad.
             //me di cuenta de que no tenía ningún método getIngredienteById, así que tuve que crearlo. esto es algo que SpringBoot automatizaría
             Set<Ingrediente> hashIngredientes = getIngredientes(emf);
@@ -161,9 +185,15 @@ public class GestionDePlatos {
             }
             //se establece la lista en la entidad plato
             p.setIngredientes(setIngredientesDefinitivo);
+            //en resumen: el usuario introduce los ids -> valido -> cojo todos los ingredientes de la base de datos 
+            //-> los comparo para solo quedarme con los Ingredientes que tengan los ids que ha introducido el usuario
+            //-> establezco la lista de Ingredientes que tiene el plato
+            */
             em.persist(p);
             tx.commit();
             System.out.println("Operación realizada correctamente");
+            //uso esto para que el programa espere un poco de tiempo antes de seguir y así se puedan ver los resultados
+            Thread.sleep(1500);
         } catch (Exception e) {
             // TODO: handle exception
             if (tx.isActive()) {
@@ -175,9 +205,7 @@ public class GestionDePlatos {
             em.close();
         }
 
-        //en resumen: el usuario introduce los ids -> valido -> cojo todos los ingredientes de la base de datos 
-        //-> los comparo para solo quedarme con los Ingredientes que tengan los ids que ha introducido el usuario
-        //-> establezco la lista de Ingredientes que tiene el plato
+
     }
 
     //función getIngredientes que devuelve el set con todos los ingredientes
@@ -207,11 +235,19 @@ public class GestionDePlatos {
         EntityTransaction tx = em.getTransaction();
         try {
             tx.begin();
+            //pido el id
             System.out.println("Introduce el id del plato a modificar su precio: "); int id = sc.nextInt();
+            //busco el plato con el id
             Plato p = em.find(Plato.class, id);
-            System.out.println("Introduce el precio nuevo: "); BigDecimal precioNuevo = sc.nextBigDecimal();
-            p.setPrecio(precioNuevo);
+            //find devuelve null si el id no existe
+            if (p == null) {
+                System.out.println("El id introducido no existe");
+            }else{
+                System.out.println("Introduce el precio nuevo: "); BigDecimal precioNuevo = sc.nextBigDecimal();
+                p.setPrecio(precioNuevo);
+            }
             tx.commit();
+            Thread.sleep(1500);
         } catch (Exception e) {
             // TODO: handle exception
             if (tx.isActive()) {

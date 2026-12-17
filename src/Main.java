@@ -2,6 +2,7 @@
 //github.com/marcpons4/PaiportEats
 import java.util.*;
 
+import PaiportEats.funcionalidades.GestionClientes;
 import PaiportEats.funcionalidades.GestionDePlatos;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -132,10 +133,13 @@ public class Main {
 
             switch(accion){
                 case 'a':
+                    GestionClientes.registrarCliente(emf, sc);
                     break;
                 case 'b':
+                    GestionClientes.listarClientes(emf);
                     break;
                 case 'c':
+                    GestionClientes.eliminarCliente(emf, sc);
                     break;
                 case 'd':
                     break;

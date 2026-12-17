@@ -50,10 +50,14 @@ public class GestionClientes {
             EntityManager em = emf.createEntityManager();
         ) {
             List<Cliente> clientes = em.createQuery(jpql, Cliente.class).getResultList();
-            for (Cliente c : clientes){
-                System.out.println("ID: "+c.getId());
-                System.out.println("NOMBRE: "+c.getNombre());
-                System.out.println("TELÉFONO: "+c.getTelefono());
+            if (clientes.isEmpty()) {
+                System.out.println("NO HAY CLIENTES");
+            }else{
+                for (Cliente c : clientes){
+                    System.out.println("ID: "+c.getId());
+                    System.out.println("NOMBRE: "+c.getNombre());
+                    System.out.println("TELÉFONO: "+c.getTelefono());
+                }
             }
             //uso esto para que el programa espere un poco de tiempo antes de seguir y así se puedan ver los resultados
             Thread.sleep(1500);

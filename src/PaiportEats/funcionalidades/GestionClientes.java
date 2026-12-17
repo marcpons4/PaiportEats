@@ -26,6 +26,7 @@ public class GestionClientes {
             System.out.println("Introduce el teléfono: "); String telefono =sc.nextLine();
             c.setTelefono(telefono);
             System.out.println("Introduce la dirección: "); String direccion = sc.nextLine();
+            c.setDireccion(direccion);
             em.persist(c);
             tx.commit();
             System.out.println("Operación realizada correctamente");
@@ -60,6 +61,35 @@ public class GestionClientes {
             // TODO: handle exception
             e.printStackTrace();
             System.out.println("Error inesperado");
+        }
+    }
+
+    public static void eliminarCliente(EntityManagerFactory emf, Scanner sc){
+        EntityManager em = emf.createEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            System.out.println("Introduce el id del cliente a eliminar: "); int id = sc.nextInt();
+            sc.nextLine();
+            Cliente c = em.find(Cliente.class, id);
+            if (c == null) {
+                System.out.println("El id introducido no existe");
+            }else{
+                em.remove(c);
+                tx.commit();
+                System.out.println("Operación realizada correctamente");
+            }
+            //uso esto para que el programa espere un poco de tiempo antes de seguir y así se puedan ver los resultados
+            Thread.sleep(1500);
+        } catch (Exception e) {
+            // TODO: handle exception
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+            System.out.println("Error inesperado");
+        }finally{
+            em.close();
         }
     }
 }

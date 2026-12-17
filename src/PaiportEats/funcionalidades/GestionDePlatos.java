@@ -286,12 +286,9 @@ public class GestionDePlatos {
                         p.setDisponible(true);
                     }
                 }
+                tx.commit();
                 System.out.println("Operación realizada correctamente");
             }
-            //
-            //
-            //
-            tx.commit();
         } catch (Exception e) {
             // TODO: handle exception
             if (tx.isActive()) {

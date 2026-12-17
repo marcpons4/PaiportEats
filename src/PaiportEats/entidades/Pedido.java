@@ -34,7 +34,7 @@ public class Pedido {
     @Column (name = "direcciondeentrega", nullable = false, length = 100)
     private String direcciondeEntrega;
 
-    @ManyToOne (cascade = CascadeType.PERSIST)
+    @ManyToOne (cascade = CascadeType.REMOVE)
     @JoinColumn (
         name = "cliente",
         nullable = false,

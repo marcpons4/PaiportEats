@@ -1,4 +1,4 @@
-//BY Marc Pons Lacruz
+//100% BY Marc Pons Lacruz 0% IA
 //github.com/marcpons4/PaiportEats
 import java.util.*;
 

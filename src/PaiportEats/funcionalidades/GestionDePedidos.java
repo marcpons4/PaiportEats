@@ -1,5 +1,6 @@
 package PaiportEats.funcionalidades;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 import PaiportEats.entidades.Cliente;
@@ -27,8 +28,22 @@ public class GestionDePedidos {
             }else{
                 GestionDePlatos.mostrarPlatos(emf);
                 System.out.println("Añade los platos al pedido");
-                System.out.println("Formato: Introduce (ID, cantidad)" );
-                
+                System.out.println("Formato: Introduce (ID-cantidad, ID-cantidad, ...)" ); String platosPedido = sc.nextLine().trim();
+                String[] arrayPlatos = platosPedido.split(",");
+                //nuevo array para convertir de String a Integer
+                ArrayList<Integer> ids = new ArrayList<>();
+                for (int i = 0; i<arrayPlatos.length; i++){
+                    //quito los espacios que hayan entre valores
+                    arrayPlatos[i] = arrayPlatos[i].trim();
+                    try {
+                        //parseo cada valor a Integer
+                        int numero = Integer.parseInt(arrayPlatos[i]);
+                        ids.add(numero);
+                    } catch (Exception e) {
+                        // TODO: handle exception
+                        System.out.println("Error de formato. ID mal introducido");
+                    }
+                }
             }
             
 
@@ -38,6 +53,7 @@ public class GestionDePedidos {
             if (tx.isActive()) {
                 tx.rollback();
             }
+            System.out.println("Error inesperado");
             e.printStackTrace();
         }finally{
             em.close();

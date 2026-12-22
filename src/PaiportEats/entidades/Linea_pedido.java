@@ -73,13 +73,20 @@ public class Linea_pedido {
         return id;
     }
 
+    public Plato getPlato() {
+        return plato;
+    }
+
+    public void setPlato(Plato plato) {
+        this.plato = plato;
+    }
+
     public Linea_pedido() {
     }
 
-    public Linea_pedido(int cantidad, BigDecimal precioUnitario, Pedido pedido) {
+    public Linea_pedido(int cantidad, BigDecimal precioUnitario) {
         this.cantidad = cantidad;
         this.precioUnitario = precioUnitario;
-        this.pedido = pedido;
     }
     
 }

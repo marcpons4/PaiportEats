@@ -30,20 +30,23 @@ public class GestionDePedidos {
                 System.out.println("Añade los platos al pedido");
                 System.out.println("Formato: Introduce (ID-cantidad, ID-cantidad, ...)" ); String platosPedido = sc.nextLine().trim();
                 String[] arrayPlatos = platosPedido.split(",");
-                //nuevo array para convertir de String a Integer
-                ArrayList<Integer> ids = new ArrayList<>();
-                for (int i = 0; i<arrayPlatos.length; i++){
-                    //quito los espacios que hayan entre valores
-                    arrayPlatos[i] = arrayPlatos[i].trim();
-                    try {
-                        //parseo cada valor a Integer
-                        int numero = Integer.parseInt(arrayPlatos[i]);
-                        ids.add(numero);
-                    } catch (Exception e) {
-                        // TODO: handle exception
-                        System.out.println("Error de formato. ID mal introducido");
+                try {
+                    ArrayList<Integer> idsPlatos = new ArrayList<>();
+                    ArrayList<Integer> cantidadesDePlatos = new ArrayList<>();
+                    for (int i=0; i<arrayPlatos.length; i++){
+                        String idString = arrayPlatos[i].substring(0, arrayPlatos[i].indexOf("-"));
+                        int idPlato = Integer.parseInt(idString);
+                        idsPlatos.add(idPlato);
+                        String cantidadString = arrayPlatos[i].substring(arrayPlatos[i].indexOf("-"));
+                        int cantidadDePlato = Integer.parseInt(cantidadString);
+                        cantidadesDePlatos.add(cantidadDePlato);
                     }
+                } catch (Exception e) {
+                    // TODO: handle exception
+                    System.out.println("Formato erróneo");
                 }
+
+
             }
             
 

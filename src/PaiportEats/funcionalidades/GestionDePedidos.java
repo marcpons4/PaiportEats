@@ -1,9 +1,13 @@
 package PaiportEats.funcionalidades;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 import PaiportEats.entidades.Cliente;
+import PaiportEats.entidades.Linea_pedido;
+import PaiportEats.entidades.Pedido;
+import PaiportEats.entidades.Plato;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.EntityTransaction;
@@ -21,36 +25,63 @@ public class GestionDePedidos {
         EntityTransaction tx = em.getTransaction();
         try {
             tx.begin();
+            Pedido pedido = new Pedido();
             System.out.println("Introduce el email del cliente: "); String email = sc.nextLine();
             Cliente c = obtenerClienteporEmail(emf, email);
             if (c == null) {
                 System.out.println("El email no existe");
             }else{
+                pedido.setCliente(c);
+                //aunque el enunciado no lo pida, he considerado importante que el usuario tenga que introducir una dirección de entrega
+                //como así tiene la entidad el atributo direcciondeEntrega, que además no es nullable, por lo que es obligatorio
+                System.out.println("Introduce la dirección de entrega"); String direcciondeEntrega = sc.nextLine();
+                pedido.setDirecciondeEntrega(direcciondeEntrega);
                 GestionDePlatos.mostrarPlatos(emf);
                 System.out.println("Añade los platos al pedido");
                 System.out.println("Formato: Introduce (ID-cantidad, ID-cantidad, ...)" ); String platosPedido = sc.nextLine().trim();
                 String[] arrayPlatos = platosPedido.split(",");
                 try {
-                    ArrayList<Integer> idsPlatos = new ArrayList<>();
-                    ArrayList<Integer> cantidadesDePlatos = new ArrayList<>();
+                    List<Linea_pedido> listaLinea_pedidos = new ArrayList<>();
+                    //por cada plato valor introducido, separo el id de la cantidad, los parseo a Integer, busco cada plato
+                    //y creo un Linea_pedido con la cantidad y los valores del plato
                     for (int i=0; i<arrayPlatos.length; i++){
+                        //cojo el id, desde 0 al -
                         String idString = arrayPlatos[i].substring(0, arrayPlatos[i].indexOf("-"));
+                        //parseo
                         int idPlato = Integer.parseInt(idString);
-                        idsPlatos.add(idPlato);
+                        //cojo la cantidad, desde el - hasta el final
                         String cantidadString = arrayPlatos[i].substring(arrayPlatos[i].indexOf("-"));
+                        //parseo
                         int cantidadDePlato = Integer.parseInt(cantidadString);
-                        cantidadesDePlatos.add(cantidadDePlato);
+                        //busco cada plato por su id
+                        Plato p = em.find(Plato.class, idPlato);
+                        if (p == null) {
+                            System.out.println("Formato Erróneo");
+                        }else{
+                            //creo la Linea_pedido, pasándole la cantidad y el precio
+                            Linea_pedido lPedido = new Linea_pedido(cantidadDePlato, p.getPrecio());
+                            //aquí hago set de su plato y su pedido
+                            lPedido.setPlato(p);
+                            lPedido.setPedido(pedido);
+                            listaLinea_pedidos.add(lPedido);
+                        }
                     }
+                    //hago set de la lista de líneas de pedido al pedido
+                    pedido.setLinea_pedidos(listaLinea_pedidos);
+
+
                 } catch (Exception e) {
                     // TODO: handle exception
                     System.out.println("Formato erróneo");
                 }
 
-
             }
-            
-
+            //persisto el pedido
+            em.persist(pedido);
             tx.commit();
+            System.out.println("Operación realizada correctamente");
+            //uso esto para que el programa espere un poco de tiempo antes de seguir y así se puedan ver los resultados
+            Thread.sleep(1500);
         } catch (Exception e) {
             // TODO: handle exception
             if (tx.isActive()) {

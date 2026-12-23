@@ -34,15 +34,16 @@ public class Pedido {
     @Column (name = "direcciondeentrega", nullable = false, length = 100)
     private String direcciondeEntrega;
 
-    @ManyToOne (cascade = CascadeType.REMOVE)
+    @ManyToOne
     @JoinColumn (
         name = "cliente",
-        nullable = false,
-        unique = true
+        nullable = false
     )
     private Cliente cliente;
 
-    @OneToMany (mappedBy = "pedido", cascade = CascadeType.PERSIST)
+    //cuando se persista un pedido, se persistirán automáticamente todas sus líneas de pedido
+    //cuando se borre un pedido, se eliminarán todas sus lineas de pedido asociadas
+    @OneToMany (mappedBy = "pedido", cascade = {CascadeType.PERSIST, CascadeType.REMOVE})
     private List<Linea_pedido> linea_pedidos;
 
     public LocalDate getFecha() {
@@ -79,6 +80,14 @@ public class Pedido {
 
     public int getId() {
         return id;
+    }
+
+    public List<Linea_pedido> getLinea_pedidos() {
+        return linea_pedidos;
+    }
+
+    public void setLinea_pedidos(List<Linea_pedido> linea_pedidos) {
+        this.linea_pedidos = linea_pedidos;
     }
 
     public Pedido() {

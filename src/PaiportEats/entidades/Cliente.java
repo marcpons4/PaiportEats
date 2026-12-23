@@ -2,6 +2,7 @@ package PaiportEats.entidades;
 
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -33,7 +34,8 @@ public class Cliente {
     @Column (name = "direccion", nullable = false, length = 100)
     private String direccion;
 
-    @OneToMany (mappedBy = "cliente")
+    //cuando elimine un cliente se eliminarán todos sus pedidos asociados
+    @OneToMany (mappedBy = "cliente", cascade = CascadeType.REMOVE)
     private List<Pedido> pedidos;
 
     public String getNombre() {

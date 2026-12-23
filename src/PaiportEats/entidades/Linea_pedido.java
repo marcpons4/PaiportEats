@@ -29,19 +29,17 @@ public class Linea_pedido {
     @Column (name = "precioUnitario", nullable = false, precision = 10, scale = 2)
     private BigDecimal precioUnitario;
 
-    @ManyToOne (cascade = CascadeType.PERSIST)
+    @ManyToOne
     @JoinColumn (
         name = "pedido",
-        nullable = false,
-        unique = true
+        nullable = false
     )
     private Pedido pedido;
 
     @ManyToOne 
     @JoinColumn (
         name = "plato",
-        nullable = false,
-        unique = true
+        nullable = false
     )
     private Plato plato;
 

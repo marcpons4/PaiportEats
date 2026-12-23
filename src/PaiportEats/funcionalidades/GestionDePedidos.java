@@ -110,11 +110,10 @@ public class GestionDePedidos {
     }
 
     public static void listarPedidos(EntityManagerFactory emf){
-        String jpql = "SELECT p FROM Pedido p";
         try (
             EntityManager em = emf.createEntityManager()
         ) {
-            List<Pedido> pedidos = em.createQuery(jpql, Pedido.class).getResultList();
+            List<Pedido> pedidos = getTodosPedidos(emf);
             //devuelve null si no encuentra ningún Pedido
             if (pedidos == null) {
                 System.out.println("No hay pedidos");
@@ -141,12 +140,11 @@ public class GestionDePedidos {
     }
 
     public static void marcarComoEntregado(EntityManagerFactory emf, Scanner sc){
-        String jpql = "SELECT p FROM Pedido p";
         EntityManager em = emf.createEntityManager();
         EntityTransaction tx = em.getTransaction();
         try {
             tx.begin();
-            List<Pedido> pedidos = em.createQuery(jpql, Pedido.class).getResultList();
+            List<Pedido> pedidos = getTodosPedidos(emf);
             if (pedidos == null) {
                 System.out.println("No hay pedidos");
             }else{
@@ -189,6 +187,59 @@ public class GestionDePedidos {
             e.printStackTrace();
         } finally{
             em.close();
+        }
+    }
+
+    public static void verContenidoPedido(EntityManagerFactory emf, Scanner sc){
+        try (
+            EntityManager em = emf.createEntityManager();
+        ){
+            List<Pedido> pedidos = getTodosPedidos(emf);
+            if (pedidos == null) {
+                System.out.println("No hay pedidos");
+            }else{
+                for (Pedido p : pedidos){
+                    System.out.println("ID: "+p.getId());
+                    System.out.println("NOMBRE DEL CLIENTE: "+p.getCliente().getNombre());
+                    System.out.println("FECHA: "+p.getFecha());
+                }
+                System.out.println("Introduce el ID de un pedido: "); int id = sc.nextInt();
+                sc.nextLine();
+                Pedido p = em.find(Pedido.class, id);
+                if (p == null) {
+                    System.out.println("ID incorrecto");
+                }else{
+                    List<Linea_pedido> linea_pedidos = p.getLinea_pedidos();
+                    for (Linea_pedido lp : linea_pedidos){
+                        System.out.println("NOMBRE DEL PLATO: "+lp.getPlato().getNombre());
+                        System.out.println("CANTIDAD: "+lp.getCantidad());
+                        System.out.println("PRECIO: "+lp.getPrecioUnitario());
+                    }
+                }
+            }
+
+            //uso esto para que el programa espere un poco de tiempo antes de seguir y así se puedan ver los resultados
+            Thread.sleep(1500);
+        } catch (Exception e) {
+            // TODO: handle exception
+            System.out.println("Error inesperado");
+            e.printStackTrace();
+        }
+    }
+
+
+    //función que devuelve todos los pedidos o null si no hay ninguno
+    public static List<Pedido> getTodosPedidos(EntityManagerFactory emf){
+        String jpql = "SELECT p FROM Pedido p";
+        try (
+            EntityManager em = emf.createEntityManager()
+        ) {
+            List<Pedido> pedidos = em.createQuery(jpql, Pedido.class).getResultList();
+            //devuelve null si no encuentra ningún Pedido
+            return pedidos;
+        } catch (Exception e){
+            e.printStackTrace();
+            return null;
         }
     }
 }

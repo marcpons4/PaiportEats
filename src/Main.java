@@ -184,6 +184,7 @@ public class Main {
                     GestionDePedidos.listarPedidos(emf);
                     break;
                 case 'c':
+                    GestionDePedidos.marcarComoEntregado(emf, sc);
                     break;
                 case 'd':
                     break;

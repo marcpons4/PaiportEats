@@ -34,6 +34,7 @@ public class Pedido {
     //escribiendo esto me he dado cuenta de que aún sin declarar ningún valor en estado, podría funcionar porque
     //el valor sería null y entonces puedo considerar que si el valor es null el pedido no está entregado 
     //y si tiene otro valor es que sí que está entregado
+    //podría haber sido un boolean en vez de String
     @Column (name = "estado", nullable = false, length = 30)
     private String estado;
     

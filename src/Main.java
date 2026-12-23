@@ -6,9 +6,11 @@
 import java.util.*;
 
 import PaiportEats.funcionalidades.GestionClientes;
+import PaiportEats.funcionalidades.GestionDePedidos;
 import PaiportEats.funcionalidades.GestionDePlatos;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
+import jakarta.persistence.PersistenceException;
 
 
 public class Main {
@@ -51,6 +53,10 @@ public class Main {
                 }
             } catch (InputMismatchException e){
                 System.out.println("Lo siento, no te he entendido, introduce una opción válida");
+                sc.nextLine();
+                opcion = -1;
+            } catch (PersistenceException px){
+                System.out.println("Error de conexión con la base de datos");
                 sc.nextLine();
                 opcion = -1;
             }
@@ -172,8 +178,10 @@ public class Main {
             accion = entry.equals("") ? 'z' : entry.charAt(0);
             switch(accion){
                 case 'a':
+                    GestionDePedidos.crearPedido(emf, sc);
                     break;
                 case 'b':
+                    GestionDePedidos.listarPedidos(emf);
                     break;
                 case 'c':
                     break;

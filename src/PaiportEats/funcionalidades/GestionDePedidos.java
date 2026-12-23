@@ -115,23 +115,80 @@ public class GestionDePedidos {
             EntityManager em = emf.createEntityManager()
         ) {
             List<Pedido> pedidos = em.createQuery(jpql, Pedido.class).getResultList();
-            for (Pedido p : pedidos){
-                System.out.println("ID PEDIDO: "+p.getId());
-                String estado = p.getEstado();
-                if (estado == null){
-                    System.out.println("ESTADO: NO ENTREGADO");
-                }else{
-                    System.out.println("ESTADO: "+estado);
+            //devuelve null si no encuentra ningún Pedido
+            if (pedidos == null) {
+                System.out.println("No hay pedidos");
+            }else{
+                for (Pedido p : pedidos){
+                    System.out.println("ID PEDIDO: "+p.getId());
+                    String estado = p.getEstado();
+                    if (estado == null){
+                        System.out.println("ESTADO: NO ENTREGADO");
+                    }else{
+                        System.out.println("ESTADO: "+estado);
+                    }
+                    System.out.println("NOMBRE DEL CLIENTE: "+p.getCliente().getNombre());
                 }
-                System.out.println("NOMBRE DEL CLIENTE: "+p.getCliente().getNombre());
             }
-            
+
             //uso esto para que el programa espere un poco de tiempo antes de seguir y así se puedan ver los resultados
             Thread.sleep(1500);
         } catch (Exception e) {
             // TODO: handle exception
             System.out.println("Error inesperado");
             e.printStackTrace();
+        }
+    }
+
+    public static void marcarComoEntregado(EntityManagerFactory emf, Scanner sc){
+        String jpql = "SELECT p FROM Pedido p";
+        EntityManager em = emf.createEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            List<Pedido> pedidos = em.createQuery(jpql, Pedido.class).getResultList();
+            if (pedidos == null) {
+                System.out.println("No hay pedidos");
+            }else{
+                //para que si no hay pedidos por entregar, que lo muestre por pantalla y que
+                //si hay pedidos por entregar, entonces pregunte por el id del pedido que quiere marcar como entregado
+                boolean hayPedidosinEntregar = false;
+                for (Pedido p : pedidos){
+                    //si el pedido no está entregado
+                    if (p.getEstado() == null) {
+                        System.out.println("ID: "+p.getId());
+                        System.out.println("ESTADO DEL PEDIDO: NO ENTREGADO");
+                        hayPedidosinEntregar = true;
+                    }
+                }
+                //validación
+                if (hayPedidosinEntregar) {
+                    System.out.println("Introduce el id del pedido a marcar como entregado: "); int id = sc.nextInt();
+                    sc.nextLine();
+                    Pedido p = em.find(Pedido.class, id);
+                    if (p == null) {
+                        System.out.println("ID incorrecto");
+                    }else{
+                        p.setEstado("ENTREGADO");
+                        tx.commit();
+                        System.out.println("Operación realizada correctamente");
+                    }
+                }else{
+                    System.out.println("No hay pedidos sin entregar");
+                }
+            }
+
+            //uso esto para que el programa espere un poco de tiempo antes de seguir y así se puedan ver los resultados
+            Thread.sleep(1500);
+        } catch (Exception e) {
+            // TODO: handle exception
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            System.out.println("Error inesperado");
+            e.printStackTrace();
+        } finally{
+            em.close();
         }
     }
 }

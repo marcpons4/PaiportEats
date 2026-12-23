@@ -108,4 +108,30 @@ public class GestionDePedidos {
             return null;
         }
     }
+
+    public static void listarPedidos(EntityManagerFactory emf){
+        String jpql = "SELECT p FROM Pedido p";
+        try (
+            EntityManager em = emf.createEntityManager()
+        ) {
+            List<Pedido> pedidos = em.createQuery(jpql, Pedido.class).getResultList();
+            for (Pedido p : pedidos){
+                System.out.println("ID PEDIDO: "+p.getId());
+                String estado = p.getEstado();
+                if (estado == null){
+                    System.out.println("ESTADO: NO ENTREGADO");
+                }else{
+                    System.out.println("ESTADO: "+estado);
+                }
+                System.out.println("NOMBRE DEL CLIENTE: "+p.getCliente().getNombre());
+            }
+            
+            //uso esto para que el programa espere un poco de tiempo antes de seguir y así se puedan ver los resultados
+            Thread.sleep(1500);
+        } catch (Exception e) {
+            // TODO: handle exception
+            System.out.println("Error inesperado");
+            e.printStackTrace();
+        }
+    }
 }

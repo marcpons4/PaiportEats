@@ -31,12 +31,11 @@ public class Pedido {
     //la verdad es que según el enunciado, al crear un pedido no se declara en ningún momento su estado lo cuál está mal planteado
     //porque en otros puntos se consulta el estado del pedido y específicamente en el apartado c de Gestión de pedidos
     //se compara entre pedidos entregados y no entregados
-    //escribiendo esto me he dado cuenta de que aún sin declarar ningún valor en estado, podría funcionar porque
-    //el valor sería null y entonces puedo considerar que si el valor es null el pedido no está entregado 
     //y si tiene otro valor es que sí que está entregado
     //podría haber sido un boolean en vez de String
+    //le he puesto como default NO ENTREGADO
     @Column (name = "estado", nullable = false, length = 30)
-    private String estado;
+    private String estado = "NO ENTREGADO";
     
     //la verdad es que la dirección de entrega no se utiliza en ningún momento según el enunciado. cuando debería de ser uno de los atributos
     //más importantes para el funcionamiento de la app.

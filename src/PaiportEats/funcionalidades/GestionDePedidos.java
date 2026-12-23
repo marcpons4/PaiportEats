@@ -120,12 +120,7 @@ public class GestionDePedidos {
             }else{
                 for (Pedido p : pedidos){
                     System.out.println("ID PEDIDO: "+p.getId());
-                    String estado = p.getEstado();
-                    if (estado == null){
-                        System.out.println("ESTADO: NO ENTREGADO");
-                    }else{
-                        System.out.println("ESTADO: "+estado);
-                    }
+                    System.out.println("ESTADO: "+p.getEstado());
                     System.out.println("NOMBRE DEL CLIENTE: "+p.getCliente().getNombre());
                 }
             }
@@ -153,9 +148,9 @@ public class GestionDePedidos {
                 boolean hayPedidosinEntregar = false;
                 for (Pedido p : pedidos){
                     //si el pedido no está entregado
-                    if (p.getEstado() == null) {
+                    if (p.getEstado().equals("NO ENTREGADO")) {
                         System.out.println("ID: "+p.getId());
-                        System.out.println("ESTADO DEL PEDIDO: NO ENTREGADO");
+                        System.out.println("ESTADO DEL PEDIDO: "+p.getEstado());
                         hayPedidosinEntregar = true;
                     }
                 }
@@ -224,6 +219,56 @@ public class GestionDePedidos {
             // TODO: handle exception
             System.out.println("Error inesperado");
             e.printStackTrace();
+        }
+    }
+
+    public static void cancelarPedido(EntityManagerFactory emf, Scanner sc){
+        EntityManager em = emf.createEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            List<Pedido> pedidos = getTodosPedidos(emf);
+            if (pedidos == null) {
+                System.out.println("No hay pedidos");
+            }else{
+                //para que si no hay pedidos por entregar, que lo muestre por pantalla y que
+                //si hay pedidos por entregar, entonces pregunte por el id del pedido que quiere cancelar
+                boolean hayPedidosinEntregar = false;
+                for (Pedido p : pedidos){
+                    //si el pedido no está entregado
+                    if (p.getEstado().equals("NO ENTREGADO")) {
+                        System.out.println("ID: "+p.getId());
+                        System.out.println("ESTADO DEL PEDIDO: "+p.getEstado());
+                        hayPedidosinEntregar = true;
+                    }
+                }
+                //validación
+                if (hayPedidosinEntregar) {
+                    System.out.println("Introduce el id del pedido a cancelar: "); int id = sc.nextInt();
+                    sc.nextLine();
+                    Pedido p = em.find(Pedido.class, id);
+                    if (p == null) {
+                        System.out.println("ID incorrecto");
+                    }else{
+                        em.remove(p);
+                        tx.commit();
+                        System.out.println("Operación realizada correctamente");
+                    }
+                }else{
+                    System.out.println("No hay pedidos sin entregar");
+                }
+            }
+
+            //uso esto para que el programa espere un poco de tiempo antes de seguir y así se puedan ver los resultados
+            Thread.sleep(1500);
+        } catch (Exception e) {
+            // TODO: handle exception
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            e.printStackTrace();
+        } finally{
+            em.close();
         }
     }
 

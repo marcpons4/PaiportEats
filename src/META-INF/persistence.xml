@@ -13,7 +13,7 @@
         <properties>
             <!-- Datos de conexión con MySQL -->
             <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
-            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://192.168.3.173:3306/PaiportEats"/> <!--value="jdbc:mysql://192.168.1.139:3306/PaiportEats"-->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://192.168.1.139:3306/PaiportEats"/> <!--value="jdbc:mysql://192.168.3.173:3306/PaiportEats"-->
             <property name="jakarta.persistence.jdbc.user" value="marky"/>
             <property name="jakarta.persistence.jdbc.password" value="Donkey14"/>
             <!-- Configuración de Hibernate -->

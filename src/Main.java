@@ -187,8 +187,10 @@ public class Main {
                     GestionDePedidos.marcarComoEntregado(emf, sc);
                     break;
                 case 'd':
+                    GestionDePedidos.verContenidoPedido(emf, sc);
                     break;
                 case 'e':
+                    GestionDePedidos.cancelarPedido(emf, sc);
                     break;
                 case 'f':
                     break;

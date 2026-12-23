@@ -5,6 +5,7 @@
 //github.com/marcpons4/PaiportEats
 import java.util.*;
 
+import PaiportEats.funcionalidades.ConsultasyEstadisticas;
 import PaiportEats.funcionalidades.GestionClientes;
 import PaiportEats.funcionalidades.GestionDePedidos;
 import PaiportEats.funcionalidades.GestionDePlatos;
@@ -217,8 +218,10 @@ public class Main {
             accion = entry.equals("") ? 'z' : entry.charAt(0);
             switch(accion){
                 case 'a':
+                    ConsultasyEstadisticas.consultaPedidosCliente(emf, sc);
                     break;
                 case 'b':
+                    ConsultasyEstadisticas.mostrarPlatoMasVendido(emf);
                     break;
                 case 'c':
                     break;
